@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: Copyright (c) 2016-2026 Objectionary.com
+# SPDX-License-Identifier: MIT
+---
+sheets:
+  - /org/eolang/lints/misc/too-deep-object.xsl
+asserts:
+  - /defects[count(defect[@severity='warning'])=0]
+document: |
+  <object author="tests">
+    <o name="outer" line="1">
+      <o name="inner1" line="2">
+        <o name="inner2" line="3">
+          <o name="inner3" line="4">
+            <o name="inner4" line="5">
+              <o name="inner5" line="6">
+                <o name="inner6" line="7">
+                  <o name="inner7" line="8">
+                    <o name="inner8" line="9">
+                      <o name="inner9" line="10">
+                        <o name="inner10" line="11">
+                          <o name="inner11" line="12">
+                            <o name="ok" line="13"/>
+                          </o>
+                        </o>
+                      </o>
+                    </o>
+                  </o>
+                </o>
+              </o>
+            </o>
+          </o>
+        </o>
+      </o>
+    </o>
+  </object>
